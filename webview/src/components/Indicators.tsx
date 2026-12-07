@@ -71,7 +71,9 @@ export const Indicators = ({
   return (
     <div className={s.screen}>
       <div className={s.indicatorList}>{INDICATORS.filter((id) => ABOVE.includes(id)).map(row)}</div>
-      <div className={s.indicatorList}>{INDICATORS.filter((id) => !ABOVE.includes(id)).map(row)}</div>
+      <div className={s.indicatorList}>
+        {INDICATORS.filter((id) => !ABOVE.includes(id) && id !== 'feedback' && id !== 'thanks').map(row)}
+      </div>
     </div>
   )
 }

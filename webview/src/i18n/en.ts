@@ -69,8 +69,6 @@ export const en = {
       accounts: { title: 'CLAUDE ACCOUNTS', hint: 'which subscription pays for the work' },
       feedback: { title: 'FEEDBACK', hint: 'how to get something changed' },
       feedbackLog: { title: 'DEBUG REPORT', hint: 'the whole report, to copy' },
-      usageStats: { title: 'USAGE STATISTICS', hint: 'anonymous counts, only if you allow' },
-      usageStatsReport: { title: 'WHAT GETS SENT', hint: 'the whole report, as it would go' },
     },
 
     rows: {
@@ -84,15 +82,6 @@ export const en = {
       feedback: { label: 'Feedback', sub: 'How to get something changed' },
     },
 
-    /**
-     * The one advertisement in the panel: the author's other product, at the foot of the menu. The
-     * name is not here on purpose - "Snakein" is a name, and a name is the same in every language.
-     */
-    author: {
-      title: 'Got an interview coming up?',
-      body: 'Ace it with an AI assistant. Try it free',
-      tagline: 'real-time interview copilot',
-    },
 
     /** The plugin's own name at the foot of the list, beside its version. Never translated. */
     footer: 'Amazing Claude Code GUI',
@@ -118,7 +107,6 @@ export const en = {
       voice: { label: 'Voice input', sub: 'Dictate with your own Deepgram key' },
       customModels: { label: 'Custom models', sub: 'Ones Claude Code does not offer' },
       language: { label: 'Language', sub: 'What the panel speaks' },
-      usageStats: { label: 'Usage statistics', sub: 'Anonymous counts that help the plugin' },
     },
 
     /** The value beside the "Improve prompt" row: whose words the button asks by. */
@@ -256,53 +244,6 @@ export const en = {
     note: 'Turn it off if you write in several languages and words in the others come up underlined. A message written on a phone is checked by the phone’s own keyboard, which this switch does not change.',
     on: 'On',
     off: 'Off',
-  },
-
-  /**
-   * The anonymous usage statistics: the card that asks once, the switch in the settings, and the
-   * report shown whole. The lists say exactly what UsageReport.kt sends and what it never reads -
-   * change one and the other, and PRIVACY.md, change with it.
-   */
-  usageStats: {
-    label: 'Send anonymous usage statistics',
-    hint: 'While you use the panel, a few times a day: which features are used, how often, and how long sessions last',
-    /** Under the switch once a report has gone - the moment written the machine's own way. */
-    lastSent: (when: string): string => `Last sent ${when}`,
-    notYet: 'Nothing has gone yet - the first report goes the next time you send a message.',
-    sentTitle: 'WHAT IS SENT',
-    sent: [
-      'Counts for each day: minutes in the panel, messages, answers, conversations, edits',
-      'How long each sitting lasted - never when it began',
-      'Which features were used, and how often',
-      'Built-in tools, model families and built-in commands, by name',
-      'The versions of the plugin, the IDE and Claude Code, the operating system, the panel language and how the settings are set',
-      'A random id made on this machine, so that one machine’s days can be told from another’s',
-    ],
-    neverTitle: 'NEVER SENT',
-    never: [
-      'Your messages, the answers, code, file names or paths',
-      'Project names, or the names of your own commands, MCP servers and models',
-      'Your Claude account or email - and your IP address is not stored',
-      'Tokens, costs, or the hours of the day you work',
-    ],
-    offNote: 'Turning it off stops the reports and asks the service to delete everything already sent under this machine’s id.',
-    seeReport: 'See exactly what gets sent',
-    privacy: 'Privacy policy',
-    reportNote: 'The whole report, as it would go next. Nothing else travels with it.',
-    building: 'Building the report…',
-    /** The value beside the row in the settings list. */
-    on: 'On',
-    off: 'Off',
-    unasked: 'Not asked',
-    /** The card above the input field. No close cross: closing without an answer would ask again. */
-    card: {
-      label: 'ANONYMOUS',
-      title: 'Help make the plugin better?',
-      body: 'Send anonymous counts of how the panel is used - which features, how often, how long. Never your code, messages, file names or anything that says who you are. You can turn it off in Settings at any time.',
-      allow: 'Allow',
-      decline: 'No thanks',
-      more: 'What is sent',
-    },
   },
 
   calmColors: {
@@ -1156,13 +1097,6 @@ export const en = {
     trainingOptOut: 'Opt out of model training',
     trainingOptOutHint: 'Asks Deepgram not to keep your dictations or use them to improve its models. On the Pay as you go and Growth plans the price is the same either way.',
 
-    /** The card at the foot of this screen - the author's other app. The product's name is not here: it
-        is written the same in every language (see DICTATION_PRODUCT). */
-    promo: {
-      title: 'Enjoying dictating here?',
-      body: 'Hold a key and talk in any other window too - my other app types your voice into whatever you are in. Sign up now and it stays free for you.',
-      tagline: 'dictation for Mac and Windows',
-    },
 
     errorNoKey: 'Add a Deepgram key first - Settings, then Voice input.',
     errorNoKeyRemote: 'No Deepgram key on the machine this conversation runs on - add one there, in Settings, Voice input.',

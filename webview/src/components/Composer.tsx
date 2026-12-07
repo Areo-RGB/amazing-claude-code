@@ -1946,19 +1946,8 @@ export const Composer = ({
     </button>
   )
 
-  /*
-   * The bubble and the heart, as one pair: they say something back and say thanks, neither is about the
-   * message being written, and both stand beside the usage - in the status line under the field in the
-   * ordinary layout (see StatusBar), in the usage's own row in the side rail, in the selectors' row in
-   * compact. Only the rail's borderless variant is built here; the other two rows draw their own.
-   */
-  const endPairShown = indicators.feedback || indicators.thanks
-  const railEndPair = endPairShown ? (
-    <div className={shell.endPair}>
-      {indicators.feedback ? <FeedbackButton rail onOpen={() => onOpenFeedback?.()} /> : null}
-      {indicators.thanks ? <ThanksButton rail onOpen={(anchor) => onOpenThanks?.(anchor)} /> : null}
-    </div>
-  ) : null
+  const endPairShown = false
+  const railEndPair = null
 
   const stopButton = streaming ? (
     <button type="button" className={s.stop} onClick={onStop}>

@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocale, useT, type Dict } from '../i18n'
 import type { VoiceBalance, VoiceDevice, VoiceHotkey, VoiceHotkeySlot, VoiceLanguage } from '../protocol'
-import { AuthorCard } from './AuthorCard'
 import { ChoiceList } from './Choices'
 import { HotkeyCaps } from './HotkeyCaps'
 import type { MenuOption } from './Menu'
 import s from './sideMenu.module.css'
-import notastreamHero from '../assets/notastream-hero.webp'
 import { useFieldHistory } from '../hooks/useFieldHistory'
 
 /** Everything the screen draws itself from - the `voiceConfig` message, plus what the panel knows. */
@@ -40,20 +38,7 @@ interface VoiceInputProps {
   onOpenDevices: () => void
   onTrainingOptOut: (optOut: boolean) => void
   onOpenSite: () => void
-  /** An address to the system browser - this page has no browser of its own (see App.openLink). */
-  onOpenLink: (url: string) => void
 }
-
-/**
- * Where the card at the foot of this screen leads. The marks say which placement brought the visit: the
- * panel carries two advertisements in all, and whether either earns its room is a question worth an
- * answer.
- */
-const DICTATION_URL =
-  'https://notastream.com/?utm_source=amazing-claude-code&utm_medium=plugin&utm_campaign=voice-input'
-
-/** The other product's name - written the same in every language, so it never enters the dictionaries. */
-const DICTATION_PRODUCT = 'notastream'
 
 /**
  * The voice input screen.
@@ -79,7 +64,6 @@ export const VoiceInput = ({
   onOpenDevices,
   onTrainingOptOut,
   onOpenSite,
-  onOpenLink,
 }: VoiceInputProps) => {
   const t = useT()
   // The money is formatted by the panel's own language rather than by the account's - "$182.40" and
@@ -246,19 +230,6 @@ export const VoiceInput = ({
           <span className={`${s.switchKnob} ${settings.trainingOptOut ? s.switchKnobOn : ''}`} />
         </span>
       </button>
-
-      {/* The same card the menu's foot carries, for the same reason it stands last: whoever has read
-          this screen to the end has already decided that talking beats typing, and the app it points at
-          does that everywhere else on the machine. */}
-      <AuthorCard
-        title={t.voice.promo.title}
-        body={t.voice.promo.body}
-        shot={notastreamHero}
-        name={DICTATION_PRODUCT}
-        tagline={t.voice.promo.tagline}
-        url={DICTATION_URL}
-        onOpenLink={onOpenLink}
-      />
     </div>
   )
 }

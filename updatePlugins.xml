@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugins>
+  <plugin id="io.github.crmapache.amazingclaudecode"
+          url="https://github.com/Areo-RGB/amazing-claude-code/releases/download/v0.13.68/amazing-claude-code-0.13.68.zip"
+          version="0.13.68">
+    <idea-version since-build="261"/>
+    <name>Amazing Claude Code GUI</name>
+  </plugin>
+</plugins>

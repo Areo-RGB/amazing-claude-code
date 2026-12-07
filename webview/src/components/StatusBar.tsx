@@ -26,9 +26,7 @@ import type { ShownIndicators } from '../indicators'
 import type { ExtraUsage, ModelInfo, ModelUsageWindow, UsageWindow } from '../protocol'
 import { Chevron } from './Chevron'
 import { FAST_MARK, fastReasonText, type FastModeShown } from '../feed/fastMode'
-import { FeedbackButton } from './Feedback'
 import s from './shell.module.css'
-import { ThanksButton } from './Thanks'
 import { useT } from '../i18n'
 import type { Dict } from '../i18n/en'
 
@@ -408,10 +406,7 @@ export const StatusBar = ({
   mode,
   models,
   meters,
-  indicators,
   onOpen,
-  onOpenThanks,
-  onOpenFeedback,
 }: StatusBarProps) => {
   const room = useRef<HTMLDivElement>(null)
   const ruler = useRef<HTMLDivElement>(null)
@@ -422,14 +417,9 @@ export const StatusBar = ({
   const end = useRef<HTMLDivElement>(null)
   const pair = useRef<HTMLDivElement>(null)
   const pairRuler = useRef<HTMLDivElement>(null)
-  const pairWanted = indicators.feedback || indicators.thanks
+  const pairWanted = false
   const pairFits = useEndPairFit(status, end, pair, pairRuler, pairWanted, meters ? 'meters' : '')
-  const pairButtons = (
-    <>
-      {indicators.feedback ? <FeedbackButton onOpen={onOpenFeedback} /> : null}
-      {indicators.thanks ? <ThanksButton onOpen={onOpenThanks} /> : null}
-    </>
-  )
+  const pairButtons = null
 
   return (
     <div className={s.status} data-selectors={fit} ref={status}>

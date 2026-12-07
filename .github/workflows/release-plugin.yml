@@ -1,0 +1,83 @@
+name: Release Plugin
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_type == 'tag' && github.ref || 'main' }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Build plugin
+        run: ./gradlew buildPlugin
+
+      - name: Read version metadata
+        id: meta
+        run: |
+          VERSION=$(grep '^version\s*=' gradle.properties | cut -d= -f2 | tr -d ' ')
+          SINCE=$(grep '^pluginSinceBuild\s*=' gradle.properties | cut -d= -f2 | tr -d ' ')
+          TAG="v${VERSION}"
+          ZIP="build/distributions/amazing-claude-code-${VERSION}.zip"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "since=${SINCE}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "zip=${ZIP}" >> "$GITHUB_OUTPUT"
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${{ steps.meta.outputs.tag }}" >/dev/null 2>&1; then
+            gh release upload "${{ steps.meta.outputs.tag }}" "${{ steps.meta.outputs.zip }}" --clobber
+          else
+            gh release create "${{ steps.meta.outputs.tag }}" "${{ steps.meta.outputs.zip }}" \
+              --title "${{ steps.meta.outputs.tag }}" \
+              --generate-notes
+          fi
+
+      - name: Update updatePlugins.xml on main
+        run: |
+          git fetch origin main
+          git checkout main
+          cat > updatePlugins.xml <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <plugins>
+            <plugin id="io.github.crmapache.amazingclaudecode"
+                    url="https://github.com/${{ github.repository }}/releases/download/${{ steps.meta.outputs.tag }}/amazing-claude-code-${{ steps.meta.outputs.version }}.zip"
+                    version="${{ steps.meta.outputs.version }}">
+              <idea-version since-build="${{ steps.meta.outputs.since }}"/>
+              <name>Amazing Claude Code GUI</name>
+            </plugin>
+          </plugins>
+          EOF
+          if ! git diff --quiet updatePlugins.xml; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add updatePlugins.xml
+            git commit -m "Update updatePlugins.xml for ${{ steps.meta.outputs.tag }}"
+            git push origin main
+          fi

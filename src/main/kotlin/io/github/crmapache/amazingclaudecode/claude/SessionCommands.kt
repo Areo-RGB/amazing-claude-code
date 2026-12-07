@@ -7,7 +7,6 @@ import io.github.crmapache.amazingclaudecode.editor.ChangeRevert
 import io.github.crmapache.amazingclaudecode.feedback.DiagnosticsLog
 import io.github.crmapache.amazingclaudecode.remote.RemoteAgent
 import io.github.crmapache.amazingclaudecode.remote.RemoteCommands
-import io.github.crmapache.amazingclaudecode.usage.UsageFeatures
 import io.github.crmapache.amazingclaudecode.voice.VoiceGrant
 import io.github.crmapache.amazingclaudecode.remote.RemoteLimits
 import kotlinx.serialization.json.JsonElement
@@ -79,14 +78,6 @@ internal class SessionCommands(private val hub: ClaudeSessionHub) {
             DiagnosticsLog.note(DiagnosticsLog.PHONE, "turned away for going too fast: ${kindOf(type)}")
             return true
         }
-
-        // A feature used from a phone counts like one used at the desk - it is the same person using the
-        // plugin. The desk's own panel is counted at its window's door (see ClaudePanel), and every one of
-        // its messages passes there first, so counting it here too would count it twice.
-        if (!local) UsageFeatures.ofMessage(type, payload)?.let { hub.stats.noteFeature(it) }
-        // And a phone's press counts once more as a phone's - how many people really use remote access is the
-        // question, and a feature count cannot answer it: it does not say where the press came from.
-        if (!local && UsageFeatures.isPhoneAction(type)) hub.stats.notePhoneAction()
 
         when (type) {
             /**

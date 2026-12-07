@@ -54,8 +54,6 @@ export const pt: Dict = {
       accounts: { title: 'CONTAS DO CLAUDE', hint: 'qual assinatura paga o trabalho' },
       feedback: { title: 'FEEDBACK', hint: 'como pedir uma mudança' },
       feedbackLog: { title: 'RELATÓRIO DE DEPURAÇÃO', hint: 'o relatório inteiro, para copiar' },
-      usageStats: { title: 'ESTATÍSTICAS DE USO', hint: 'contadores anônimos, só se você permitir' },
-      usageStatsReport: { title: 'O QUE É ENVIADO', hint: 'o relatório inteiro, como iria' },
     },
 
     rows: {
@@ -69,11 +67,6 @@ export const pt: Dict = {
       feedback: { label: 'Feedback', sub: 'Como pedir uma mudança' },
     },
 
-    author: {
-      title: 'Tem uma entrevista chegando?',
-      body: 'Passe nela com um assistente de IA. Teste de graça',
-      tagline: 'copiloto de entrevistas em tempo real',
-    },
 
     footer: 'Amazing Claude Code GUI',
   },
@@ -98,7 +91,6 @@ export const pt: Dict = {
       voice: { label: 'Entrada por voz', sub: 'Dite com a sua própria chave da Deepgram' },
       customModels: { label: 'Modelos próprios', sub: 'Os que o Claude Code não oferece' },
       language: { label: 'Idioma', sub: 'Em que idioma o painel fala' },
-      usageStats: { label: 'Estatísticas de uso', sub: 'Contadores anônimos que ajudam o plugin' },
     },
 
     improveSummary: { builtIn: 'Padrão', custom: 'Personalizado' },
@@ -197,45 +189,6 @@ export const pt: Dict = {
     note: 'Desative se você escreve em vários idiomas e as palavras dos outros aparecem sublinhadas. Uma mensagem escrita no celular é verificada pelo teclado do próprio celular, que este botão não altera.',
     on: 'Ligado',
     off: 'Desligado',
-  },
-
-  usageStats: {
-    label: 'Enviar estatísticas de uso anônimas',
-    hint: 'Enquanto você usa o painel, algumas vezes por dia: quais recursos são usados, com que frequência e quanto duram as sessões',
-    lastSent: (when: string) => `Último envio: ${when}`,
-    notYet: 'Nada foi enviado ainda: o primeiro relatório vai na próxima vez que você mandar uma mensagem.',
-    sentTitle: 'O QUE É ENVIADO',
-    sent: [
-      'Contadores de cada dia: minutos no painel, mensagens, respostas, conversas, edições',
-      'Quanto durou cada sessão de trabalho, nunca quando começou',
-      'Quais recursos foram usados e com que frequência',
-      'Ferramentas nativas, famílias de modelos e comandos nativos, pelo nome',
-      'As versões do plugin, do IDE e do Claude Code, o sistema operacional, o idioma do painel e como estão as configurações',
-      'Um identificador aleatório criado nesta máquina, para distinguir os dias de uma máquina dos de outra',
-    ],
-    neverTitle: 'NUNCA É ENVIADO',
-    never: [
-      'Suas mensagens, as respostas, código, nomes de arquivos ou caminhos',
-      'Nomes de projetos nem dos seus próprios comandos, servidores MCP e modelos',
-      'Sua conta Claude nem seu e-mail, e seu endereço IP não é guardado',
-      'Tokens, custos ou os horários em que você trabalha',
-    ],
-    offNote: 'Desligar interrompe os relatórios e pede ao serviço que apague tudo o que já foi enviado com o identificador desta máquina.',
-    seeReport: 'Ver exatamente o que é enviado',
-    privacy: 'Política de privacidade',
-    reportNote: 'O relatório inteiro, como iria da próxima vez. Nada mais vai junto.',
-    building: 'Montando o relatório…',
-    on: 'Ligado',
-    off: 'Desligado',
-    unasked: 'Sem resposta',
-    card: {
-      label: 'ANÔNIMO',
-      title: 'Quer ajudar a melhorar o plugin?',
-      body: 'Envie contadores anônimos de como o painel é usado: quais recursos, com que frequência, por quanto tempo. Nunca seu código, suas mensagens, nomes de arquivos ou qualquer coisa que diga quem você é. Dá para desligar a qualquer momento nas Configurações.',
-      allow: 'Permitir',
-      decline: 'Não, obrigado',
-      more: 'O que é enviado',
-    },
   },
 
   calmColors: {
@@ -874,11 +827,6 @@ export const pt: Dict = {
     trainingOptOut: 'Excluir do treinamento de modelos',
     trainingOptOutHint: 'Pede à Deepgram que não guarde seus ditados nem os use para melhorar os modelos dela. Nos planos Pay as you go e Growth o preço é o mesmo.',
 
-    promo: {
-      title: 'Gostou de ditar por aqui?',
-      body: 'Segure uma tecla e fale em qualquer outra janela: meu outro app escreve sua voz onde você estiver. Cadastre-se agora e continua grátis para você.',
-      tagline: 'ditado para Mac e Windows',
-    },
 
     errorNoKey: 'Adicione primeiro uma chave da Deepgram - Configurações e depois Entrada por voz.',
     errorNoKeyRemote: 'Não há chave da Deepgram na máquina onde esta conversa roda - adicione lá, em Configurações, Entrada por voz.',

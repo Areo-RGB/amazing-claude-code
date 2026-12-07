@@ -172,9 +172,8 @@ intellijPlatform {
               <li><b>Everything runs on your machine.</b> No proxy, no server of ours in the middle.
               Your Claude sign-in belongs to the CLI - the plugin never reads it or hunts for API keys
               on your disk.</li>
-              <li><b>No account, and no analytics unless you allow them.</b> The panel asks once whether
-              it may send anonymous daily counts of how it is used, and shows the whole report first.
-              Apart from that, with remote access off, nothing leaves the machine.</li>
+              <li><b>No account and no analytics.</b> With remote access off, nothing leaves the
+              machine.</li>
               <li><b>Your permission rules stay yours.</b> The CLI decides what to ask about, with your
               settings, rules and hooks. The plugin adds no hook of its own and never starts a session
               in a laxer mode than the one on screen.</li>
@@ -432,17 +431,6 @@ tasks.withType<RunIdeTask>().configureEach {
     // without clicking through the panel first; an ordinary IDE never sees it.
     providers.gradleProperty("remoteRelay").orNull?.let { url ->
         systemProperty("acc.remote.relay", url)
-    }
-
-    // The anonymous usage report never goes to the published service from here: a sandbox's days are
-    // make-believe, and in the author's figures they would stand beside real people's. It goes to a usage
-    // service on this machine instead (`pnpm dev:usage` serves it at this address), and nowhere at all
-    // when none is running. The sandbox also keeps an answer to the question of its own (see
-    // UsageReporter.stateFile), so allowing the report here does not allow it in the everyday IDE.
-    // -PusageUrl and -PusageKey point it somewhere else.
-    systemProperty("acc.usage.url", providers.gradleProperty("usageUrl").orNull ?: "http://localhost:8082")
-    providers.gradleProperty("usageKey").orNull?.let { key ->
-        systemProperty("acc.usage.key", key)
     }
 
     // -PjcefDebugPort=9222 opens the panel to an external debugger over the Chrome DevTools protocol: a

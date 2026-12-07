@@ -40,7 +40,6 @@ import io.github.crmapache.amazingclaudecode.scenario.ScenarioDesk
 import io.github.crmapache.amazingclaudecode.remote.RemoteKeys
 import io.github.crmapache.amazingclaudecode.remote.RemoteState
 import io.github.crmapache.amazingclaudecode.stats.StatsCollector
-import io.github.crmapache.amazingclaudecode.usage.UsageReporter
 import io.github.crmapache.amazingclaudecode.webview.ImagePreviews
 import io.github.crmapache.amazingclaudecode.webview.PastedFiles
 import java.io.File
@@ -311,8 +310,6 @@ internal class ClaudeSessionHub(private val project: Project) : Disposable {
         workingDirectory = project.basePath,
         parentDisposable = this,
         accountOf = { sessionId -> conversations.accountOf(sessionId) },
-        // A message sent, an answer finished: the plugin is in use, and a usage report that is due may go.
-        onUse = { UsageReporter.getInstance().nudge() },
     )
 
     private val clients = ConcurrentHashMap<String, SessionClient>()
